@@ -3,6 +3,7 @@ span {
   text-align: center;
   display: inline-block;
   user-select: none;
+  background-color: antiquewhite;
 }
 
 .input-container {
@@ -35,4 +36,5 @@ input {
   display: flex;
   column-gap: 5px;
   align-items: center;
+  background-color: lightgray;
 }

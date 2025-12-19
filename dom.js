@@ -26,20 +26,20 @@ function navigatePages() {
     spanTags[spanLength - 2].classList.add("major-right");
     spanTags[spanLength - 1].textContent = noOfpages;
 
-    if (val - 1 < 4 + noOfSiblings / 2) {
-      for (let i = 1; i < 5 + noOfSiblings; i++) {
+    if (val - 1 < 4 + noOfSiblings) {
+      for (let i = 1; i < 5 + 2 * noOfSiblings && i < noOfpages; i++) {
         spanTags[i].textContent = i + 1;
       }
     }
-    if (noOfpages - val < 4 + noOfSiblings / 2) {
-      for (let i = 1; i < 5 + noOfSiblings; i++) {
+    if (noOfpages - val < 4 + noOfSiblings) {
+      for (let i = 1; i < 5 + 2 * noOfSiblings && i < noOfpages; i++) {
         spanTags[spanLength - i - 1].textContent = noOfpages - i;
       }
     } else if (
-      val - 1 >= 4 + noOfSiblings / 2 &&
-      noOfpages - val >= 4 + noOfSiblings / 2
+      val - 1 >= 4 + noOfSiblings &&
+      noOfpages - val >= 4 + noOfSiblings
     ) {
-      let increment = -1 * noOfSiblings;
+      let increment = -1 * (noOfSiblings + 1);
       for (let index = 2; index < spanLength - 2; index++) {
         spanTags[index].textContent = val + increment++;
       }
@@ -65,12 +65,11 @@ document.querySelector(".rightArrow").addEventListener("click", () => {
   }
 });
 
-function handleChange(totalPages, totalSiblings) {
-  noOfpages = Number(totalPages);
-  noOfSiblings = Number(totalSiblings);
+function handleChange() {
   let totalSpanTags = "";
-  const totalIteration = noOfpages > 6 ? 7 : 6;
-  for (let count = 1; count <= totalIteration + noOfSiblings; count++) {
+  // let totalIteration = noOfpages > 6 ? 7 : 6;
+  totalIteration = 7 + 2 * noOfSiblings;
+  for (let count = 1; count <= totalIteration && count <= noOfpages; count++) {
     totalSpanTags += `<span>${count}</span>`;
   }
   pages.innerHTML = totalSpanTags;
@@ -78,17 +77,25 @@ function handleChange(totalPages, totalSiblings) {
   navigatePages();
 }
 
-handleChange(noOfpages, noOfSiblings);
+handleChange();
 
 pageCount.addEventListener("change", (e) => {
-  handleChange(e.target.value, noOfSiblings);
+  noOfpages = Number(e.target.value);
+  handleChange();
 });
 
 siblings.addEventListener("change", (e) => {
-  handleChange(noOfpages, e.target.value - 1);
+  noOfSiblings = Number(e.target.value - 1);
+  if (noOfpages <= 6) {
+    return;
+  }
+  handleChange();
 });
 
 pages.addEventListener("click", (e) => {
+  if (e.target.classList[0] === "pages") {
+    return;
+  }
   if (
     e.target.textContent === "..." &&
     e.target.classList.contains("major-right")
