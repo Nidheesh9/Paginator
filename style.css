@@ -1,0 +1,38 @@
+span {
+  width: 35px;
+  text-align: center;
+  display: inline-block;
+  user-select: none;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+input {
+  padding: 2px 5px;
+}
+
+.leftArrow {
+  margin-right: 10px;
+  user-select: none;
+}
+
+.rightArrow {
+  margin-left: 10px;
+  user-select: none;
+}
+.box {
+  display: flex;
+  column-gap: 5px;
+  justify-content: center;
+}
+
+.pages {
+  display: flex;
+  column-gap: 5px;
+  align-items: center;
+}
